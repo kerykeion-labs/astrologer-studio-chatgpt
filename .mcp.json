@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "astrologer-studio": {
+      "url": "https://api.astrologerstudio.com/api/v1/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.astrologerstudio.com/api/v1/oauth/authorize",
+            "tokenUrl": "https://api.astrologerstudio.com/api/v1/oauth/token",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}

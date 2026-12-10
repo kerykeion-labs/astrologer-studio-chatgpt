@@ -1,0 +1,34 @@
+{
+  "name": "astrologer-studio-mcp",
+  "version": "0.2.0",
+  "description": "Explore the current sky, calculate charts for your saved subjects, and revisit your Astrologer Studio library.",
+  "author": {
+    "name": "Giacomo Battaglia"
+  },
+  "homepage": "https://www.astrologerstudio.com",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Astrologer Studio",
+    "shortDescription": "Natal charts and transits",
+    "longDescription": "Use your Studio account to explore your saved subjects, compare two charts, or follow transits over time. Calculations use your Studio preferences. You choose which parts of your library to share when you connect.",
+    "category": "Education & Research",
+    "logo": "./assets/studio.png",
+    "composerIcon": "./assets/studio.png",
+    "websiteURL": "https://www.astrologerstudio.com",
+    "supportURL": "https://app.astrologerstudio.com/contact",
+    "privacyPolicyURL": "https://app.astrologerstudio.com/legal?tab=privacy",
+    "termsOfServiceURL": "https://app.astrologerstudio.com/legal?tab=terms",
+    "defaultPrompt": [
+      "Show me the sky right now in Rome.",
+      "Help me read a natal chart from my Studio library.",
+      "Compare two of my saved subjects in a synastry chart."
+    ],
+    "developerName": "Giacomo Battaglia"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/astrologer-studio/SKILL.md"
+    }
+  }
+}

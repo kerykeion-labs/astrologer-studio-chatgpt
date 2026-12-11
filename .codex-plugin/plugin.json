@@ -1,6 +1,6 @@
 {
   "name": "astrologer-studio-mcp",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Explore the current sky, calculate charts for your saved subjects, and revisit your Astrologer Studio library.",
   "author": {
     "name": "Giacomo Battaglia"
@@ -13,6 +13,7 @@
     "shortDescription": "Natal charts and transits",
     "longDescription": "Use your Studio account to explore your saved subjects, compare two charts, or follow transits over time. Calculations use your Studio preferences. You choose which parts of your library to share when you connect.",
     "category": "Education & Research",
+    "capabilities": [],
     "logo": "./assets/studio.png",
     "composerIcon": "./assets/studio.png",
     "websiteURL": "https://www.astrologerstudio.com",

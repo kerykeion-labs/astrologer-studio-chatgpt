@@ -1,32 +1,30 @@
-<img src="assets/studio.png" alt="Astrologer Studio monogram" width="56" height="56">
-
 # Astrologer Studio for ChatGPT
 
-**“Which transits come closest to my natal Moon this month?”**
+**Bring your birth charts into the conversation.**
 
-Ask in ChatGPT and let Astrologer Studio calculate the answer from the birth chart in your library. Follow up about an exact date, compare two subjects, or open the chart in Studio to inspect the wheel. Your saved birth details and calculation preferences carry into each reading.
+> “Which transits come closest to my natal Moon in March?”
 
-![Albert Einstein's natal chart in Astrologer Studio, with planetary positions beside the wheel](media/natal-chart.webp)
+Ask about a subject you’ve already saved. Studio calculates the placements and aspects using your chart preferences, and ChatGPT helps you read through the results. You can keep the same subject in focus as you move from a natal placement to a specific transit date.
 
-*Albert Einstein’s natal chart, shown in the Studio web app. Inside ChatGPT, the plugin returns calculated data and a link to Studio when available.*
+[Get the plugin package](https://github.com/kerykeion-labs/astrologer-studio-chatgpt/releases/latest/download/astrologer-studio-chatgpt.zip) · [Explore Astrologer Studio](https://www.astrologerstudio.com)
 
-## Try it in ChatGPT
+![Albert Einstein’s natal chart in Astrologer Studio, with planetary positions beside the wheel](media/natal-chart.webp)
 
-You need an Astrologer Studio account. To try the live connector in a ChatGPT workspace that supports custom plugins:
+*The natal wheel in the Studio web app. ChatGPT shows the calculated results and a link to the chart when available.*
 
-1. In ChatGPT, open **Plugins → + → Add custom MCP server**.
-2. Give it the name **Astrologer Studio**, enter `https://api.astrologerstudio.com/api/v1/mcp`, and choose **OAuth**.
-3. Create and install the personal plugin. Connect your Studio account and choose what it can access.
-4. Start a **Work** chat, select **@Astrologer Studio**, and ask “Show me the sky over Rome right now.” You can try this with an empty library.
+## Ask your first question
 
-The personal connection gives you the live tools. The versioned plugin package also includes the Studio guide for choosing calculations, resolving ambiguous subjects and reading the results. [Download the plugin ZIP](https://github.com/kerykeion-labs/astrologer-studio-chatgpt/releases/latest/download/astrologer-studio-chatgpt.zip) · [ChatGPT setup guide](https://developers.openai.com/plugins/quickstart)
+- **The sky now** · “What’s the Moon doing over Rome right now?” An empty Studio library is enough to get started.
+- **One placement, in detail** · “In Mira’s natal chart, what sign and house is her Moon in?”
+- **A date on your calendar** · “Show Mira’s closest transits for 14 March 2027 at 10:00 in Rome.”
+- **Two charts together** · “Compare Mira and Leo. Which inter-chart aspect is closest to exact?”
 
-## Three questions to try
+Use the names of your own subjects for library questions.
 
-- **Natal chart** — “Open Mira’s saved chart. What sign and house is her Moon in?”
-- **Transits** — “Which aspects are closest to exact for Mira on 14 March 2027 at 10:00 in Rome?”
-- **Synastry** — “Compare Mira and Leo. Which planets form the closest aspects between their charts?”
+## Connect your Studio account
 
-Use the names of your own saved subjects. Studio calculates the positions, aspects and dates. ChatGPT can then explain the results in the language you use. You control access to your library and can revoke the connection in Studio Settings.
+In a ChatGPT workspace that supports custom plugins, open **Plugins → + → Add custom MCP server**. Name it **Astrologer Studio**, enter `https://api.astrologerstudio.com/api/v1/mcp` and select **OAuth**. Create and install the personal plugin, sign in to Studio and choose which permissions to grant. Start a **Work** chat and select **@Astrologer Studio**.
 
-[Astrologer Studio](https://www.astrologerstudio.com) · [Studio for Claude](https://github.com/kerykeion-labs/astrologer-studio-claude) · [Support](https://app.astrologerstudio.com/contact) · [Privacy](https://app.astrologerstudio.com/legal?tab=privacy) · [Terms](https://app.astrologerstudio.com/legal?tab=terms)
+This setup connects the live tools. The downloadable package pairs them with a guide for reading charts, handling ambiguous names and following up on results. Manage or revoke access in Studio Settings. [ChatGPT setup guide](https://developers.openai.com/plugins/quickstart)
+
+[Studio for Claude](https://github.com/kerykeion-labs/astrologer-studio-claude) · [Support](https://app.astrologerstudio.com/contact) · [Privacy](https://app.astrologerstudio.com/legal?tab=privacy) · [Terms](https://app.astrologerstudio.com/legal?tab=terms)

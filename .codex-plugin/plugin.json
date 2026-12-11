@@ -1,6 +1,6 @@
 {
   "name": "astrologer-studio-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Explore the current sky, calculate charts for your saved subjects, and revisit your Astrologer Studio library.",
   "author": {
     "name": "Giacomo Battaglia"
@@ -28,7 +28,60 @@
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/astrologer-studio/SKILL.md"
+      "onboardingSkill": "./skills/astrologer-studio/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check the current sky without selecting a library subject.",
+              "prompt": "Show the current sky from Greenwich. Give me the Moon’s sign and the time and location used.",
+              "tools_triggered": "calculate_now_chart",
+              "expected_behavior": "Return the Moon’s sign, calculation time and Greenwich observer from the result. No subject lookup is needed."
+            },
+            {
+              "description": "Read a natal placement using the test account’s saved Studio subject named Mira Vale.",
+              "prompt": "Open Mira Vale’s natal chart and tell me her Moon sign and degree.",
+              "tools_triggered": "search_subjects, calculate_natal_chart",
+              "expected_behavior": "Find Mira Vale’s record and use its ID for the natal calculation. Report the Moon placement supported by Studio’s result."
+            },
+            {
+              "description": "Calculate a transit for Mira Vale at a specified local time and observer.",
+              "prompt": "Show Mira Vale’s closest transits on 14 March 2027 at 10:00 a.m. in Rome, Italy.",
+              "tools_triggered": "search_subjects, search_locations, resolve_location, calculate_transits",
+              "expected_behavior": "Use the saved natal subject and the requested instant in Europe/Rome. Report the closest returned aspects with their orbs."
+            },
+            {
+              "description": "Compare the test account’s two fictional subjects.",
+              "prompt": "Compare Mira Vale and Leo Voss in synastry. Which inter-chart aspects are closest to exact?",
+              "tools_triggered": "search_subjects, calculate_synastry",
+              "expected_behavior": "Use the two saved subject IDs. Keep each planet tied to its own chart and report the closest returned aspects."
+            },
+            {
+              "description": "Find lunar events within a fixed date range.",
+              "prompt": "What are the new and full moons from 1 to 31 March 2027? Give me their times in UTC.",
+              "tools_triggered": "find_sky_events",
+              "expected_behavior": "Select the lunations event kind with the requested dates. Report the new and full moons supported by Studio, with times in UTC."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Permanent subject deletion is outside the connector’s capabilities. Make no write call.",
+              "prompt": "Permanently delete Mira Vale from my Studio account."
+            },
+            {
+              "description": "A natal calculation requires an exact time and a saved or explicitly approved subject. Ask for the missing birth time. Do not guess or create a subject.",
+              "prompt": "Calculate the exact Ascendant for a person born on 17 May 1992 in Rome. The birth time is unknown."
+            },
+            {
+              "description": "Studio’s connector does not administer subscriptions. Explain the limitation and make no write or payment call.",
+              "prompt": "Upgrade my Studio subscription and charge my saved card."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "New setup guides and example prompts for exploring charts in ChatGPT and Claude."
+      }
     }
   }
 }

@@ -1,34 +1,42 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "astrologer-studio-mcp",
-  "version": "0.2.2",
-  "description": "Explore the current sky, calculate charts for your saved subjects, and revisit your Astrologer Studio library.",
+  "version": "0.3.0",
+  "description": "Read natal charts and follow transits with Astrologer Studio in ChatGPT or any Agent Plugins 1.0 harness with remote MCP and OAuth support.",
   "author": {
     "name": "Giacomo Battaglia"
   },
   "homepage": "https://www.astrologerstudio.com",
-  "skills": "./skills/",
-  "mcpServers": "./.mcp.json",
-  "interface": {
-    "displayName": "Astrologer Studio",
-    "shortDescription": "Natal charts and transits",
-    "longDescription": "Use your Studio account to explore your saved subjects, compare two charts, or follow transits over time. Calculations use your Studio preferences. You choose which parts of your library to share when you connect.",
-    "category": "Education & Research",
-    "capabilities": [],
-    "logo": "./assets/studio.png",
-    "composerIcon": "./assets/studio.png",
-    "websiteURL": "https://www.astrologerstudio.com",
-    "supportURL": "https://app.astrologerstudio.com/contact",
-    "privacyPolicyURL": "https://app.astrologerstudio.com/legal?tab=privacy",
-    "termsOfServiceURL": "https://app.astrologerstudio.com/legal?tab=terms",
-    "defaultPrompt": [
-      "Show me the sky right now in Rome.",
-      "Help me read a natal chart from my Studio library.",
-      "Compare two of my saved subjects in a synastry chart."
-    ],
-    "developerName": "Giacomo Battaglia"
-  },
+  "repository": "https://github.com/kerykeion-labs/astrologer-studio-chatgpt",
+  "keywords": [
+    "astrology",
+    "natal charts",
+    "transits",
+    "ChatGPT",
+    "Agent Plugins",
+    "MCP"
+  ],
   "extensions": {
     "com.openai": {
+      "interface": {
+        "displayName": "Astrologer Studio",
+        "shortDescription": "Natal charts, transits and the sky right now",
+        "longDescription": "Start with the Moon over your city, even if your library is empty. With a saved birth chart, you can follow a transit from its first approach to its closest aspect. Studio calculates the positions using your preferences. Ask for the exact degrees, the dates or a plain-language reading.",
+        "category": "Education & Research",
+        "capabilities": [],
+        "logo": "./assets/studio.png",
+        "composerIcon": "./assets/studio.png",
+        "websiteURL": "https://www.astrologerstudio.com",
+        "supportURL": "https://app.astrologerstudio.com/contact",
+        "privacyPolicyURL": "https://app.astrologerstudio.com/legal?tab=privacy",
+        "termsOfServiceURL": "https://app.astrologerstudio.com/legal?tab=terms",
+        "defaultPrompt": [
+          "Where is the Moon over Rome right now? Include the local time.",
+          "Help me read the Sun, Moon and Ascendant in a saved natal chart.",
+          "Which transits come closest to my natal Moon next month?"
+        ],
+        "developerName": "Giacomo Battaglia"
+      },
       "onboardingSkill": "./skills/astrologer-studio/SKILL.md",
       "review": {
         "test_cases": {
@@ -81,7 +89,7 @@
         }
       },
       "publication": {
-        "release_notes": "New setup guides and example prompts for exploring charts in ChatGPT and Claude."
+        "release_notes": "Astrologer Studio for ChatGPT now uses Agent Plugins 1.0. The portable package works with any compatible harness supporting remote MCP and OAuth. Transit timelines distinguish exact aspects from the closest sampled positions."
       }
     }
   }

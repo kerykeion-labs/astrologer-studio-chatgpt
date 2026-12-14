@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "astrologer-studio-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Read natal charts and follow transits with Astrologer Studio in ChatGPT or any Agent Plugins 1.0 harness with remote MCP and OAuth support.",
   "author": {
     "name": "Giacomo Battaglia"
@@ -89,7 +89,7 @@
         }
       },
       "publication": {
-        "release_notes": "Astrologer Studio for ChatGPT now uses Agent Plugins 1.0. The portable package works with any compatible harness supporting remote MCP and OAuth. Transit timelines distinguish exact aspects from the closest sampled positions."
+        "release_notes": "Codex setup now includes a tested dynamic registration fallback for OAuth sign-in and a read-only connection check."
       }
     }
   }

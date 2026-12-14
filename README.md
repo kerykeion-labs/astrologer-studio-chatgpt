@@ -34,6 +34,29 @@ In a ChatGPT workspace that supports custom plugins, open **Plugins → + → Ad
 
 This connects the live tools only. To include the chart-reading skill, use the full plugin package where ZIP uploads are supported. [ChatGPT setup guide](https://developers.openai.com/plugins/quickstart)
 
+### Codex
+
+Install the plugin to load its skill. Run `codex mcp list` to check for
+`astrologer-studio`. If it is missing, add Studio once to your Codex user configuration.
+
+```sh
+codex mcp add astrologer-studio --url https://api.astrologerstudio.com/api/v1/mcp --oauth-client-registration dcr
+```
+
+If Studio shows `invalid_request` before consent for an existing server,
+cancel the pending login and retry with dynamic client registration (DCR).
+This registers the local callback with the port Codex has selected.
+The following example requests read and calculation access only.
+
+```sh
+codex mcp login astrologer-studio --oauth-client-registration dcr --scopes profile:read,sky:calculate,charts:calculate,subjects:read,charts:read,preferences:read
+```
+
+Choose the permissions in Studio. For a minimal check, grant only
+`profile:read` and `sky:calculate`. Open a new Codex chat and ask
+“Check my Studio permissions and show the Moon over Greenwich.”
+Keep authorization URLs and callback codes private.
+
 ### Other Agent Plugins harnesses
 
 Import this repository’s root folder or the portable ZIP described below. The harness reads [plugin.json](plugin.json), discovers the [chart-reading skill](skills/astrologer-studio/SKILL.md) and connects to the Studio server in [mcp.json](mcp.json). Sign in through your harness and approve the permissions you need. You can revoke access in Studio Settings.

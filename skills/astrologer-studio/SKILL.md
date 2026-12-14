@@ -7,6 +7,17 @@ description: Use when someone wants to read or compare charts in their Astrologe
 
 Answer in the user's language. Use the connected Astrologer Studio tools for positions, houses, aspects and dates. Open with the calculated finding and identify any interpretation as a reading.
 
+## Set up the connection
+
+Check whether the host exposes Studio tools before adding a server. In Codex,
+check `codex mcp list` if only the skill is available. If the server is absent,
+follow the Codex setup in the plugin README. If Studio returns `invalid_request`
+before consent during Codex sign-in, retry the existing connection with
+`codex mcp login astrologer-studio --oauth-client-registration dcr`.
+Let the user choose permissions in the browser. Never paste OAuth links into chat.
+Verify access with `get_connection_profile` and, if permitted, test
+`calculate_now_chart` at Greenwich without opening the library or saving a chart.
+
 ## Find the right chart
 
 - Use the host's Studio connection and OAuth consent flow. If access fails, explain which permission or account action is needed. Keep passwords, tokens and API keys out of the conversation.

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "astrologer-studio-mcp",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Read natal charts, compare two people in synastry and follow transits in ChatGPT or any Agent Plugins 1.0 harness with remote MCP and OAuth support.",
   "author": {
     "name": "Giacomo Battaglia"
@@ -21,9 +21,9 @@
     "com.openai": {
       "interface": {
         "displayName": "Astrologer Studio",
-        "shortDescription": "Natal charts, synastry, transits and the sky now",
-        "longDescription": "Start with the Moon over your city, even if your library is empty. Follow transits to a saved birth chart or compare two charts in synastry. Ask which planets form the closest aspect, whose chart each belongs to and how far the angle is from exact. Studio calculates positions using your preferences.",
-        "category": "Education & Research",
+        "shortDescription": "Birth charts and transits",
+        "longDescription": "Explore astrology with your Astrologer Studio account. Start with the Moon over your city, even if your library is empty. Follow transits to a saved birth chart or compare two charts in synastry. Ask which planets form the closest aspect, whose chart each belongs to and how far the angle is from exact. Studio calculates positions using your preferences. Astrological readings are for entertainment, not for making decisions about people.",
+        "category": "Entertainment",
         "capabilities": [],
         "logo": "./assets/studio.png",
         "composerIcon": "./assets/studio.png",
@@ -90,7 +90,7 @@
         }
       },
       "publication": {
-        "release_notes": "0.3.2 clarifies planet ownership and orb rankings in synastry, distinguishes the closest transit sample from an exact crossing and explains which permissions each calculation needs."
+        "release_notes": "0.3.3 updates the directory listing. The chart-reading skill identifies each planet’s owner in synastry, ranks aspects by orb and distinguishes the closest transit sample from an exact crossing."
       }
     }
   }

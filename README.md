@@ -1,6 +1,6 @@
 # Astrologer Studio for ChatGPT
 
-Read natal charts, follow transits and check the sky right now in **ChatGPT** or **any harness that supports [Agent Plugins 1.0](https://agent-plugins.org/specification)** with remote MCP (Streamable HTTP) and OAuth.
+Read natal charts, compare two people in synastry, follow transits and check the sky right now in **ChatGPT** or **any harness that supports [Agent Plugins 1.0](https://agent-plugins.org/specification)** with remote MCP (Streamable HTTP) and OAuth.
 
 **Using Claude?** Install [Astrologer Studio for Claude](https://github.com/kerykeion-labs/astrologer-studio-claude) instead. It uses Claude’s native plugin format.
 
@@ -19,10 +19,24 @@ Start with a placement in a chart you’ve saved. Ask when a moving planet comes
 - **No saved subjects** · “Where is the Moon over Rome right now? Include the local time.”
 - **Your library** · “Help me read the Sun, Moon and Ascendant in a saved natal chart.”
 - **A timeline** · “Which transits come closest to my natal Moon next month?”
+- **Synastry** · “Help me choose two saved subjects. Show their three closest cross-chart aspects and whose planet is on each side.”
 
 ## Follow one transit
 
 Ask for a table with the date, local time, moving planet, natal point and orb. Then pick one row and ask what the aspect means. The dates and angles come from Studio; the reading is an interpretation. Nothing is saved just by asking.
+
+The **orb** measures how far an aspect is from exact. A trine at 119°40′ has an orb of 0°20′. The closest transit in a date range might still be approaching as the range ends. Ask for the minimum orb before treating that date as an exact crossing. In synastry, a smaller orb means a closer angle, not a higher compatibility score.
+
+## Which permissions do I need?
+
+| Task | Studio permissions |
+| --- | --- |
+| Current sky, lunar phases and sky events | `sky:calculate` |
+| Natal chart or transits at a specific time | `subjects:read` and `charts:calculate` |
+| Synastry, composite chart or transit timeline | `subjects:read` and `charts:calculate:advanced` |
+| Open a saved calculation | `charts:read` |
+
+No reading requires write access or private notes. Saving a calculation requires `charts:write` and, for personal charts, `subjects:read`.
 
 ## Install the plugin
 
@@ -46,10 +60,10 @@ codex mcp add astrologer-studio --url https://api.astrologerstudio.com/api/v1/mc
 If Studio shows `invalid_request` before consent for an existing server,
 cancel the pending login and retry with dynamic client registration (DCR).
 This registers the local callback with the port Codex has selected.
-The following example requests read and calculation access only.
+The following example requests read and calculation access, including synastry and transit timelines. Omit `charts:calculate:advanced` if you only need basic calculations.
 
 ```sh
-codex mcp login astrologer-studio --oauth-client-registration dcr --scopes profile:read,sky:calculate,charts:calculate,subjects:read,charts:read,preferences:read
+codex mcp login astrologer-studio --oauth-client-registration dcr --scopes profile:read,sky:calculate,charts:calculate,charts:calculate:advanced,subjects:read,charts:read,preferences:read
 ```
 
 Choose the permissions in Studio. For a minimal check, grant only
@@ -63,9 +77,9 @@ Import this repository’s root folder or the portable ZIP described below. The 
 
 If your app only supports MCP, connect the server URL above using OAuth. You’ll have access to the calculations, but the app won’t load the bundled skill automatically.
 
-### Build the ZIP packages
+### Download or build the ZIP packages
 
-Run `python3 package_plugin.py` from the repository root. No extra dependencies are needed.
+Get both ZIPs from the [latest release](https://github.com/kerykeion-labs/astrologer-studio-chatgpt/releases/latest) or run `python3 package_plugin.py` from the repository root. No extra dependencies are needed.
 
 - **`astrologer-studio-chatgpt.zip`** — for [ChatGPT submission](https://developers.openai.com/plugins/deploy/submission), including OpenAI’s required public OAuth configuration.
 - **`astrologer-studio-agent-plugins.zip`** — for any compatible Agent Plugins 1.0 harness. The portable MCP configuration leaves OAuth discovery to the host.

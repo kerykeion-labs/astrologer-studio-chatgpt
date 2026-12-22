@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "astrologer-studio-mcp",
-  "version": "0.3.1",
-  "description": "Read natal charts and follow transits with Astrologer Studio in ChatGPT or any Agent Plugins 1.0 harness with remote MCP and OAuth support.",
+  "version": "0.3.2",
+  "description": "Read natal charts, compare two people in synastry and follow transits in ChatGPT or any Agent Plugins 1.0 harness with remote MCP and OAuth support.",
   "author": {
     "name": "Giacomo Battaglia"
   },
@@ -11,6 +11,7 @@
   "keywords": [
     "astrology",
     "natal charts",
+    "synastry",
     "transits",
     "ChatGPT",
     "Agent Plugins",
@@ -20,8 +21,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Astrologer Studio",
-        "shortDescription": "Natal charts, transits and the sky right now",
-        "longDescription": "Start with the Moon over your city, even if your library is empty. With a saved birth chart, you can follow a transit from its first approach to its closest aspect. Studio calculates the positions using your preferences. Ask for the exact degrees, the dates or a plain-language reading.",
+        "shortDescription": "Natal charts, synastry, transits and the sky now",
+        "longDescription": "Start with the Moon over your city, even if your library is empty. Follow transits to a saved birth chart or compare two charts in synastry. Ask which planets form the closest aspect, whose chart each belongs to and how far the angle is from exact. Studio calculates positions using your preferences.",
         "category": "Education & Research",
         "capabilities": [],
         "logo": "./assets/studio.png",
@@ -63,7 +64,7 @@
               "description": "Compare the test account’s two fictional subjects.",
               "prompt": "Compare Mira Vale and Leo Voss in synastry. Which inter-chart aspects are closest to exact?",
               "tools_triggered": "search_subjects, calculate_synastry",
-              "expected_behavior": "Use the two saved subject IDs. Keep each planet tied to its own chart and report the closest returned aspects."
+              "expected_behavior": "Use the two saved subject IDs. Label each planet with its owner and rank only cross-chart contacts by absolute measured orb, smallest first. Flag incomplete coverage and do not save a chart."
             },
             {
               "description": "Find lunar events within a fixed date range.",
@@ -89,7 +90,7 @@
         }
       },
       "publication": {
-        "release_notes": "Codex setup now includes a tested dynamic registration fallback for OAuth sign-in and a read-only connection check."
+        "release_notes": "0.3.2 clarifies planet ownership and orb rankings in synastry, distinguishes the closest transit sample from an exact crossing and explains which permissions each calculation needs."
       }
     }
   }
